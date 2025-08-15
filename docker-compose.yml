@@ -1,0 +1,16 @@
+version: '3'
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.11.0  # явная версия
+    ports:
+      - "9200:9200"
+    environment:
+      - discovery.type=single-node
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+      - plugins.security.disabled=true
+  webapp:
+    build: ./app
+    ports:
+      - "5000:5000"
+    depends_on:
+      - opensearch
